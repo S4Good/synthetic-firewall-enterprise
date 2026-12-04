@@ -1,0 +1,37 @@
+{
+  "policies": [
+    {
+      "description": "Approved broad management-plane exception in the synthetic fixture.",
+      "name": "Network administration exception",
+      "owner": "Security-Architecture",
+      "policy_id": "POL-EXCEPTION",
+      "policy_type": "approved_exception",
+      "status": "approved"
+    },
+    {
+      "description": "Consistent customer API rule expected on designated firewall paths.",
+      "name": "Customer API access",
+      "owner": "Application-Security",
+      "policy_id": "POL-CUSTOMER-API",
+      "policy_type": "security_requirement",
+      "status": "approved"
+    },
+    {
+      "description": "The matched fixture rules on both firewalls are expected to agree.",
+      "name": "Consistent synthetic service path",
+      "owner": "Network-Architecture",
+      "policy_id": "POL-CONSISTENT",
+      "policy_type": "security_requirement",
+      "status": "approved"
+    },
+    {
+      "description": "Approved disaster-recovery path to managed server resources.",
+      "name": "Disaster recovery administration",
+      "owner": "Resilience-Engineering",
+      "policy_id": "POL-DR",
+      "policy_type": "security_requirement",
+      "status": "approved"
+    }
+  ],
+  "schema_version": "1.0"
+}

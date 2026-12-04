@@ -1,0 +1,26 @@
+application_id,name,owner,criticality,data_classification,status
+APP-01,Identity Services,Team-01,low,internal,active
+APP-02,Employee Portal,Team-02,medium,internal,active
+APP-03,Finance Ledger,Team-03,low,confidential,active
+APP-04,Customer API,Team-04,high,internal,active
+APP-05,Document Store,Team-05,low,confidential,active
+APP-06,Monitoring,Team-06,medium,internal,active
+APP-07,Build Service,Team-07,low,internal,active
+APP-08,Messaging,Team-08,high,internal,active
+APP-09,Directory,Team-09,low,internal,active
+APP-10,Analytics,Team-10,medium,confidential,active
+APP-11,Payroll,Team-11,low,confidential,active
+APP-12,Legacy Billing,Team-12,high,internal,active
+APP-13,Retired Archive,Team-13,low,internal,retired
+APP-14,Backup Coordinator,Team-14,medium,internal,active
+APP-15,Branch Operations,Team-15,low,internal,active
+APP-16,Public Web,Team-16,high,internal,active
+APP-17,Data Exchange,Team-17,low,internal,active
+APP-18,Reporting,Team-18,medium,internal,active
+APP-19,Patch Service,Team-19,low,internal,active
+APP-20,Inventory,Team-20,high,internal,active
+APP-21,Disaster Recovery,Team-21,low,internal,active
+APP-22,Secure Transfer,Team-22,medium,internal,active
+APP-23,Secrets Service,Team-23,low,internal,active
+APP-24,Audit Store,Team-24,high,confidential,active
+APP-25,Network Management,Team-25,low,internal,active

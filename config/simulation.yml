@@ -1,0 +1,73 @@
+project:
+  name: Firewall Policy Intelligence
+  version: 0.1.0
+  company: Nexora GmbH
+  synthetic: true
+
+simulation:
+  seed: 42
+  assessment_date: "2026-12-04"
+  observation_days: 365
+  employees: 5000
+  firewall_count: 5
+  rule_count: 800
+  application_count: 25
+  asset_count: 150
+  change_request_count: 500
+  configuration_format: cisco_ios
+
+locations:
+  - Dresden
+  - Munich
+  - Frankfurt
+
+zones:
+  EMPLOYEE: "10.10.0.0/16"
+  SERVER: "10.20.0.0/16"
+  DATABASE: "10.30.0.0/16"
+  DMZ: "10.40.0.0/16"
+  MANAGEMENT: "10.50.0.0/16"
+  BACKUP: "10.60.0.0/16"
+  GUEST: "10.70.0.0/16"
+  BRANCH: "10.80.0.0/16"
+
+firewalls:
+  - id: FW-01
+    name: Perimeter Firewall
+    location: Dresden
+
+  - id: FW-02
+    name: Internal Firewall
+    location: Dresden
+
+  - id: FW-03
+    name: Branch Firewall
+    location: Munich
+
+  - id: FW-04
+    name: Data Center Firewall
+    location: Frankfurt
+
+  - id: FW-05
+    name: Backup Firewall
+    location: Frankfurt
+
+assessment:
+  unused_rule_days: 90
+  review_interval_days: 180
+  require_approval: true
+  automatic_remediation: false
+
+problem_categories:
+  P01: Duplicate rules
+  P02: Redundant rules
+  P03: Fully shadowed rules
+  P04: Partially shadowed rules
+  P05: Conflicting rules
+  P06: Unused rules
+  P07: Overly permissive rules
+  P08: Obsolete rules
+  P09: Segmentation violations
+  P10: Cross-firewall inconsistencies
+  P11: Expired temporary rules
+  P12: Governance failures

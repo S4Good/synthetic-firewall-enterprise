@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthetic-firewall-enterprise"
+version = "0.1.0"
+description = "Deterministic synthetic enterprise firewall assessment benchmark"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas>=3.1,<4",
+    "pyarrow>=26,<27",
+    "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9,<10", "ruff>=0.17,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

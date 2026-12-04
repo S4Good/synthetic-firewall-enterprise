@@ -1,0 +1,25 @@
+{
+  "assessment_date": "2026-12-04",
+  "config_sha256": "6e4df255d73813593f7611c2f98406dfcb7e353ba2fb703b3991f2888f044325",
+  "counts": {
+    "applications": 25,
+    "assets": 24,
+    "change_event_records": 2037,
+    "change_requests": 500,
+    "firewall_rules": 50,
+    "firewalls": 5,
+    "network_zones": 8,
+    "rule_usage_records": 18250
+  },
+  "dataset_id": "reference",
+  "export": {
+    "format": "cisco_ios_device_snapshot",
+    "manifest": "snapshots/synthetic/reference/export_manifest.json",
+    "verification_status": "unverified"
+  },
+  "ground_truth_file": "data/ground_truth/reference_expected_findings.json",
+  "observation_days": 365,
+  "schema_version": "1.0",
+  "seed": 42,
+  "synthetic": true
+}

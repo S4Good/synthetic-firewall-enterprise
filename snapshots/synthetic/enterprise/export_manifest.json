@@ -1,0 +1,205 @@
+{
+  "acl_attachments": [
+    {
+      "acl_id": "FW-01-IN",
+      "direction": "in",
+      "firewall_id": "FW-01",
+      "interface": "GigabitEthernet0/0",
+      "zone_id": "EMPLOYEE"
+    },
+    {
+      "acl_id": "FW-01-IN",
+      "direction": "in",
+      "firewall_id": "FW-01",
+      "interface": "GigabitEthernet0/1",
+      "zone_id": "DMZ"
+    },
+    {
+      "acl_id": "FW-01-OUT",
+      "direction": "out",
+      "firewall_id": "FW-01",
+      "interface": "GigabitEthernet0/9",
+      "zone_id": "EGRESS_POLICY"
+    },
+    {
+      "acl_id": "FW-02-IN",
+      "direction": "in",
+      "firewall_id": "FW-02",
+      "interface": "GigabitEthernet0/0",
+      "zone_id": "GUEST"
+    },
+    {
+      "acl_id": "FW-02-OUT",
+      "direction": "out",
+      "firewall_id": "FW-02",
+      "interface": "GigabitEthernet0/9",
+      "zone_id": "EGRESS_POLICY"
+    },
+    {
+      "acl_id": "FW-02-IN",
+      "direction": "in",
+      "firewall_id": "FW-02",
+      "interface": "GigabitEthernet0/12",
+      "zone_id": "TRANSIT:FW-04"
+    },
+    {
+      "acl_id": "FW-03-IN",
+      "direction": "in",
+      "firewall_id": "FW-03",
+      "interface": "GigabitEthernet0/0",
+      "zone_id": "BRANCH"
+    },
+    {
+      "acl_id": "FW-03-OUT",
+      "direction": "out",
+      "firewall_id": "FW-03",
+      "interface": "GigabitEthernet0/9",
+      "zone_id": "EGRESS_POLICY"
+    },
+    {
+      "acl_id": "FW-03-IN",
+      "direction": "in",
+      "firewall_id": "FW-03",
+      "interface": "GigabitEthernet0/10",
+      "zone_id": "TRANSIT:FW-02"
+    },
+    {
+      "acl_id": "FW-04-OUT",
+      "direction": "out",
+      "firewall_id": "FW-04",
+      "interface": "GigabitEthernet0/9",
+      "zone_id": "EGRESS_POLICY"
+    },
+    {
+      "acl_id": "FW-04-IN",
+      "direction": "in",
+      "firewall_id": "FW-04",
+      "interface": "GigabitEthernet0/12",
+      "zone_id": "TRANSIT:FW-03"
+    },
+    {
+      "acl_id": "FW-05-IN",
+      "direction": "in",
+      "firewall_id": "FW-05",
+      "interface": "GigabitEthernet0/0",
+      "zone_id": "BACKUP"
+    },
+    {
+      "acl_id": "FW-05-OUT",
+      "direction": "out",
+      "firewall_id": "FW-05",
+      "interface": "GigabitEthernet0/9",
+      "zone_id": "EGRESS_POLICY"
+    }
+  ],
+  "assessment_date": "2026-12-04",
+  "dataset_id": "enterprise",
+  "default_action": "deny",
+  "explicit_default_deny_sequence": 999999,
+  "export_format": "cisco_ios_device_snapshot",
+  "exported_files": [
+    "configs/FW-01.cfg",
+    "configs/FW-02.cfg",
+    "configs/FW-03.cfg",
+    "configs/FW-04.cfg",
+    "configs/FW-05.cfg"
+  ],
+  "interface_attachment": "modelled_and_exported",
+  "routing_protocol": "ospf_area_0",
+  "snapshot_layout": "configs",
+  "temporary_rules_exported": [
+    {
+      "acl_id": "FW-01-IN",
+      "calendar_expiry_enforced_by_acl": false,
+      "expiration_date": "2026-11-30",
+      "firewall_id": "FW-01",
+      "rule_id": "ENT-R018"
+    },
+    {
+      "acl_id": "FW-01-IN",
+      "calendar_expiry_enforced_by_acl": false,
+      "expiration_date": "2027-01-31",
+      "firewall_id": "FW-01",
+      "rule_id": "ENT-R034"
+    }
+  ],
+  "transit_links": [
+    {
+      "link_id": "TRANSIT-01",
+      "source_firewall": "FW-01",
+      "source_interface": "GigabitEthernet0/10",
+      "subnet": "172.16.0.0/30",
+      "target_firewall": "FW-02",
+      "target_interface": "GigabitEthernet0/10"
+    },
+    {
+      "link_id": "TRANSIT-02",
+      "source_firewall": "FW-02",
+      "source_interface": "GigabitEthernet0/11",
+      "subnet": "172.16.0.4/30",
+      "target_firewall": "FW-03",
+      "target_interface": "GigabitEthernet0/10"
+    },
+    {
+      "link_id": "TRANSIT-03",
+      "source_firewall": "FW-02",
+      "source_interface": "GigabitEthernet0/12",
+      "subnet": "172.16.0.8/30",
+      "target_firewall": "FW-04",
+      "target_interface": "GigabitEthernet0/10"
+    },
+    {
+      "link_id": "TRANSIT-04",
+      "source_firewall": "FW-04",
+      "source_interface": "GigabitEthernet0/11",
+      "subnet": "172.16.0.12/30",
+      "target_firewall": "FW-05",
+      "target_interface": "GigabitEthernet0/10"
+    },
+    {
+      "link_id": "TRANSIT-05",
+      "source_firewall": "FW-03",
+      "source_interface": "GigabitEthernet0/11",
+      "subnet": "172.16.0.16/30",
+      "target_firewall": "FW-04",
+      "target_interface": "GigabitEthernet0/12"
+    }
+  ],
+  "unsupported_cases": [],
+  "verification_note": "Complete Cisco IOS device configs with interfaces, OSPF routing, ACL attachments, and explicit default deny; run Batfish in FPI to verify.",
+  "verification_status": "unverified",
+  "zone_ownership": {
+    "BACKUP": {
+      "firewall_id": "FW-05",
+      "interface": "GigabitEthernet0/0"
+    },
+    "BRANCH": {
+      "firewall_id": "FW-03",
+      "interface": "GigabitEthernet0/0"
+    },
+    "DATABASE": {
+      "firewall_id": "FW-02",
+      "interface": "GigabitEthernet0/1"
+    },
+    "DMZ": {
+      "firewall_id": "FW-01",
+      "interface": "GigabitEthernet0/1"
+    },
+    "EMPLOYEE": {
+      "firewall_id": "FW-01",
+      "interface": "GigabitEthernet0/0"
+    },
+    "GUEST": {
+      "firewall_id": "FW-02",
+      "interface": "GigabitEthernet0/0"
+    },
+    "MANAGEMENT": {
+      "firewall_id": "FW-04",
+      "interface": "GigabitEthernet0/0"
+    },
+    "SERVER": {
+      "firewall_id": "FW-02",
+      "interface": "GigabitEthernet0/2"
+    }
+  }
+}

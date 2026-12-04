@@ -1,0 +1,455 @@
+{
+  "assessment_date": "2026-12-04",
+  "categories": {
+    "P01": {
+      "candidates": [],
+      "confirmed_findings": [
+        {
+          "finding_id": "GT-P01-001",
+          "rule_ids": [
+            "REF-R001",
+            "REF-R002"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "description": "Exact duplicate enabled rules",
+      "intentional_exceptions": [],
+      "title": "Duplicate rules",
+      "unknown_cases": []
+    },
+    "P02": {
+      "candidates": [
+        {
+          "finding_id": "GT-P02-001",
+          "rule_ids": [
+            "REF-R004"
+          ],
+          "status": "candidate"
+        }
+      ],
+      "confirmed_findings": [],
+      "description": "A later rule contributes no packets beyond an earlier same-action rule",
+      "intentional_exceptions": [],
+      "title": "Redundant rules",
+      "unknown_cases": []
+    },
+    "P03": {
+      "candidates": [],
+      "confirmed_findings": [
+        {
+          "finding_id": "GT-P03-001",
+          "rule_ids": [
+            "REF-R006"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "description": "A preceding rule fully covers a later rule",
+      "intentional_exceptions": [],
+      "title": "Fully shadowed rules",
+      "unknown_cases": []
+    },
+    "P04": {
+      "candidates": [
+        {
+          "finding_id": "GT-P04-001",
+          "rule_ids": [
+            "REF-R008"
+          ],
+          "status": "candidate"
+        }
+      ],
+      "confirmed_findings": [],
+      "description": "A preceding rule partially covers a later rule",
+      "intentional_exceptions": [],
+      "title": "Partially shadowed rules",
+      "unknown_cases": []
+    },
+    "P05": {
+      "candidates": [],
+      "confirmed_findings": [
+        {
+          "finding_id": "GT-P05-001",
+          "rule_ids": [
+            "REF-R009",
+            "REF-R010"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "description": "Overlapping rules have different actions",
+      "intentional_exceptions": [],
+      "title": "Conflicting rules",
+      "unknown_cases": []
+    },
+    "P06": {
+      "candidates": [],
+      "confirmed_findings": [
+        {
+          "finding_id": "GT-P06-001",
+          "rule_ids": [
+            "REF-R011"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "description": "Complete observation window records zero hits",
+      "intentional_exceptions": [],
+      "title": "Unused rules",
+      "unknown_cases": [
+        {
+          "case_id": "P06-incomplete-telemetry",
+          "reason": "Missing telemetry is not evidence of zero usage.",
+          "rule_ids": [
+            "REF-R028"
+          ]
+        }
+      ]
+    },
+    "P07": {
+      "candidates": [
+        {
+          "finding_id": "GT-P07-001",
+          "rule_ids": [
+            "REF-R012"
+          ],
+          "status": "candidate"
+        }
+      ],
+      "confirmed_findings": [],
+      "description": "Access scope is broader than the documented service requires",
+      "intentional_exceptions": [
+        {
+          "case_id": "P07-approved-broad-exception",
+          "reason": "Broad access is explicitly approved for network administration.",
+          "rule_ids": [
+            "REF-R013"
+          ]
+        }
+      ],
+      "title": "Overly permissive rules",
+      "unknown_cases": []
+    },
+    "P08": {
+      "candidates": [],
+      "confirmed_findings": [
+        {
+          "finding_id": "GT-P08-001",
+          "rule_ids": [
+            "REF-R014"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "description": "Rule points at a retired application",
+      "intentional_exceptions": [],
+      "title": "Obsolete rules",
+      "unknown_cases": []
+    },
+    "P09": {
+      "candidates": [],
+      "confirmed_findings": [
+        {
+          "finding_id": "GT-P09-001",
+          "rule_ids": [
+            "REF-R015"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "description": "Guest zone can reach the database zone",
+      "intentional_exceptions": [],
+      "title": "Segmentation violations",
+      "unknown_cases": []
+    },
+    "P10": {
+      "candidates": [],
+      "confirmed_findings": [
+        {
+          "finding_id": "GT-P10-001",
+          "rule_ids": [
+            "REF-R016",
+            "REF-R017"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "description": "Rules linked to one policy disagree across firewalls",
+      "intentional_exceptions": [],
+      "title": "Cross-firewall inconsistencies",
+      "unknown_cases": []
+    },
+    "P11": {
+      "candidates": [],
+      "confirmed_findings": [
+        {
+          "finding_id": "GT-P11-001",
+          "rule_ids": [
+            "REF-R018"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "description": "Temporary rule expiration precedes assessment date",
+      "intentional_exceptions": [
+        {
+          "case_id": "P11-valid-temporary-rule",
+          "reason": "Temporary access is in date and has an owner.",
+          "rule_ids": [
+            "REF-R034"
+          ]
+        }
+      ],
+      "title": "Expired temporary rules",
+      "unknown_cases": []
+    },
+    "P12": {
+      "candidates": [],
+      "confirmed_findings": [
+        {
+          "finding_id": "GT-P12-001",
+          "rule_ids": [
+            "REF-R019"
+          ],
+          "status": "confirmed"
+        }
+      ],
+      "description": "Required ownership, justification, or review evidence is absent/stale",
+      "intentional_exceptions": [],
+      "title": "Governance failures",
+      "unknown_cases": []
+    }
+  },
+  "dataset_id": "reference",
+  "notes": [
+    "Expected outcomes are hand-authored fixture specifications, not detector output.",
+    "Candidates and unknown cases must not be presented as confirmed findings."
+  ],
+  "schema_version": "1.0",
+  "test_cases": [
+    {
+      "case_id": "P01-positive",
+      "category": "P01",
+      "expected_status": "confirmed",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R001",
+        "REF-R002"
+      ]
+    },
+    {
+      "case_id": "P01-negative",
+      "category": "P01",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R020",
+        "REF-R021"
+      ]
+    },
+    {
+      "case_id": "P02-positive",
+      "category": "P02",
+      "expected_status": "candidate",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R004"
+      ]
+    },
+    {
+      "case_id": "P02-negative",
+      "category": "P02",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R022"
+      ]
+    },
+    {
+      "case_id": "P03-positive",
+      "category": "P03",
+      "expected_status": "confirmed",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R006"
+      ]
+    },
+    {
+      "case_id": "P03-negative",
+      "category": "P03",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R023"
+      ]
+    },
+    {
+      "case_id": "P04-positive",
+      "category": "P04",
+      "expected_status": "candidate",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R008"
+      ]
+    },
+    {
+      "case_id": "P04-negative",
+      "category": "P04",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R024",
+        "REF-R025"
+      ]
+    },
+    {
+      "case_id": "P05-positive",
+      "category": "P05",
+      "expected_status": "confirmed",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R009",
+        "REF-R010"
+      ]
+    },
+    {
+      "case_id": "P05-negative",
+      "category": "P05",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R026",
+        "REF-R027"
+      ]
+    },
+    {
+      "case_id": "P06-positive",
+      "category": "P06",
+      "expected_status": "confirmed",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R011"
+      ]
+    },
+    {
+      "case_id": "P06-negative",
+      "category": "P06",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R029"
+      ]
+    },
+    {
+      "case_id": "P07-positive",
+      "category": "P07",
+      "expected_status": "candidate",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R012"
+      ]
+    },
+    {
+      "case_id": "P07-negative",
+      "category": "P07",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R013"
+      ]
+    },
+    {
+      "case_id": "P08-positive",
+      "category": "P08",
+      "expected_status": "confirmed",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R014"
+      ]
+    },
+    {
+      "case_id": "P08-negative",
+      "category": "P08",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R030"
+      ]
+    },
+    {
+      "case_id": "P09-positive",
+      "category": "P09",
+      "expected_status": "confirmed",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R015"
+      ]
+    },
+    {
+      "case_id": "P09-negative",
+      "category": "P09",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R033"
+      ]
+    },
+    {
+      "case_id": "P10-positive",
+      "category": "P10",
+      "expected_status": "confirmed",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R016",
+        "REF-R017"
+      ]
+    },
+    {
+      "case_id": "P10-negative",
+      "category": "P10",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R031",
+        "REF-R032"
+      ]
+    },
+    {
+      "case_id": "P11-positive",
+      "category": "P11",
+      "expected_status": "confirmed",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R018"
+      ]
+    },
+    {
+      "case_id": "P11-negative",
+      "category": "P11",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R034"
+      ]
+    },
+    {
+      "case_id": "P12-positive",
+      "category": "P12",
+      "expected_status": "confirmed",
+      "polarity": "positive",
+      "rule_ids": [
+        "REF-R019"
+      ]
+    },
+    {
+      "case_id": "P12-negative",
+      "category": "P12",
+      "expected_status": "no_finding",
+      "polarity": "negative",
+      "rule_ids": [
+        "REF-R035"
+      ]
+    }
+  ]
+}

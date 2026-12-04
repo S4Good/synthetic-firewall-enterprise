@@ -1,0 +1,9 @@
+zone_id,name,cidr,trust_level,description
+EMPLOYEE,Employee,10.10.0.0/16,medium,Synthetic employee network segment.
+SERVER,Server,10.20.0.0/16,medium,Synthetic server network segment.
+DATABASE,Database,10.30.0.0/16,high,Synthetic database network segment.
+DMZ,Dmz,10.40.0.0/16,medium,Synthetic dmz network segment.
+MANAGEMENT,Management,10.50.0.0/16,high,Synthetic management network segment.
+BACKUP,Backup,10.60.0.0/16,medium,Synthetic backup network segment.
+GUEST,Guest,10.70.0.0/16,low,Synthetic guest network segment.
+BRANCH,Branch,10.80.0.0/16,medium,Synthetic branch network segment.

@@ -1,0 +1,173 @@
+{
+  "links": [
+    {
+      "interface": "GigabitEthernet0/0",
+      "link_id": "LINK-01",
+      "relationship": "connected_to",
+      "source_id": "EMPLOYEE",
+      "target_id": "FW-01"
+    },
+    {
+      "interface": "GigabitEthernet0/1",
+      "link_id": "LINK-02",
+      "relationship": "connected_to",
+      "source_id": "DMZ",
+      "target_id": "FW-01"
+    },
+    {
+      "interface": "GigabitEthernet0/0",
+      "link_id": "LINK-03",
+      "relationship": "connected_to",
+      "source_id": "GUEST",
+      "target_id": "FW-02"
+    },
+    {
+      "interface": "GigabitEthernet0/1",
+      "link_id": "LINK-04",
+      "relationship": "connected_to",
+      "source_id": "DATABASE",
+      "target_id": "FW-02"
+    },
+    {
+      "interface": "GigabitEthernet0/2",
+      "link_id": "LINK-05",
+      "relationship": "connected_to",
+      "source_id": "SERVER",
+      "target_id": "FW-02"
+    },
+    {
+      "interface": "GigabitEthernet0/0",
+      "link_id": "LINK-06",
+      "relationship": "connected_to",
+      "source_id": "BRANCH",
+      "target_id": "FW-03"
+    },
+    {
+      "interface": "GigabitEthernet0/0",
+      "link_id": "LINK-07",
+      "relationship": "connected_to",
+      "source_id": "MANAGEMENT",
+      "target_id": "FW-04"
+    },
+    {
+      "interface": "GigabitEthernet0/0",
+      "link_id": "LINK-08",
+      "relationship": "connected_to",
+      "source_id": "BACKUP",
+      "target_id": "FW-05"
+    },
+    {
+      "link_id": "TRANSIT-01",
+      "relationship": "transit_link",
+      "source_id": "FW-01",
+      "source_interface": "GigabitEthernet0/10",
+      "subnet": "172.16.0.0/30",
+      "target_id": "FW-02",
+      "target_interface": "GigabitEthernet0/10"
+    },
+    {
+      "link_id": "TRANSIT-02",
+      "relationship": "transit_link",
+      "source_id": "FW-02",
+      "source_interface": "GigabitEthernet0/11",
+      "subnet": "172.16.0.4/30",
+      "target_id": "FW-03",
+      "target_interface": "GigabitEthernet0/10"
+    },
+    {
+      "link_id": "TRANSIT-03",
+      "relationship": "transit_link",
+      "source_id": "FW-02",
+      "source_interface": "GigabitEthernet0/12",
+      "subnet": "172.16.0.8/30",
+      "target_id": "FW-04",
+      "target_interface": "GigabitEthernet0/10"
+    },
+    {
+      "link_id": "TRANSIT-04",
+      "relationship": "transit_link",
+      "source_id": "FW-04",
+      "source_interface": "GigabitEthernet0/11",
+      "subnet": "172.16.0.12/30",
+      "target_id": "FW-05",
+      "target_interface": "GigabitEthernet0/10"
+    },
+    {
+      "link_id": "TRANSIT-05",
+      "relationship": "transit_link",
+      "source_id": "FW-03",
+      "source_interface": "GigabitEthernet0/11",
+      "subnet": "172.16.0.16/30",
+      "target_id": "FW-04",
+      "target_interface": "GigabitEthernet0/12"
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Perimeter Firewall",
+      "node_id": "FW-01",
+      "node_type": "firewall"
+    },
+    {
+      "name": "Internal Firewall",
+      "node_id": "FW-02",
+      "node_type": "firewall"
+    },
+    {
+      "name": "Branch Firewall",
+      "node_id": "FW-03",
+      "node_type": "firewall"
+    },
+    {
+      "name": "Data Center Firewall",
+      "node_id": "FW-04",
+      "node_type": "firewall"
+    },
+    {
+      "name": "Backup Firewall",
+      "node_id": "FW-05",
+      "node_type": "firewall"
+    },
+    {
+      "name": "Employee",
+      "node_id": "EMPLOYEE",
+      "node_type": "zone"
+    },
+    {
+      "name": "Server",
+      "node_id": "SERVER",
+      "node_type": "zone"
+    },
+    {
+      "name": "Database",
+      "node_id": "DATABASE",
+      "node_type": "zone"
+    },
+    {
+      "name": "Dmz",
+      "node_id": "DMZ",
+      "node_type": "zone"
+    },
+    {
+      "name": "Management",
+      "node_id": "MANAGEMENT",
+      "node_type": "zone"
+    },
+    {
+      "name": "Backup",
+      "node_id": "BACKUP",
+      "node_type": "zone"
+    },
+    {
+      "name": "Guest",
+      "node_id": "GUEST",
+      "node_type": "zone"
+    },
+    {
+      "name": "Branch",
+      "node_id": "BRANCH",
+      "node_type": "zone"
+    }
+  ],
+  "schema_version": "1.0"
+}

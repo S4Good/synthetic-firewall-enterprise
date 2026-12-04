@@ -1,0 +1,6 @@
+firewall_id,name,location,vendor,platform,environment,enabled
+FW-01,Perimeter Firewall,Dresden,Cisco,IOS,synthetic,true
+FW-02,Internal Firewall,Dresden,Cisco,IOS,synthetic,true
+FW-03,Branch Firewall,Munich,Cisco,IOS,synthetic,true
+FW-04,Data Center Firewall,Frankfurt,Cisco,IOS,synthetic,true
+FW-05,Backup Firewall,Frankfurt,Cisco,IOS,synthetic,true
